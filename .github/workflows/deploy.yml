@@ -102,19 +102,44 @@ jobs:
       - name: Minimize uv cache
         run: uv cache prune --ci
 
+  # ── Deploy gate: auto-detect whether deploy secrets are set ──
+  # Runs only for pushes to main. The `secrets` context is NOT available in a
+  # job-level `if`, so we read the deploy secrets into step env here and export
+  # a single `enabled` flag. No variable to manage: configure the three secrets
+  # SERVER_HOST, SERVER_USER and SSH_PRIVATE_KEY and deploy turns on by itself;
+  # leave them unset and CI still passes with deploy cleanly skipped.
+  check-deploy:
+    name: Check deploy config
+    runs-on: ubuntu-latest
+    needs: [lint, test]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    outputs:
+      enabled: ${{ steps.check.outputs.enabled }}
+    steps:
+      - name: Detect deploy secrets
+        id: check
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVER_HOST: ${{ secrets.SERVER_HOST }}
+          SERVER_USER: ${{ secrets.SERVER_USER }}
+        run: |
+          if [ -n "$SSH_PRIVATE_KEY" ] && [ -n "$SERVER_HOST" ] && [ -n "$SERVER_USER" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+            echo "Deploy secrets present -> deploy will run."
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Deploy secrets missing -> skipping deploy (CI stays green)."
+          fi
+
   # ── Deploy ──────────────────────────────────────────────────
+  # This server runs the app via Docker Compose. CD rsyncs the application
+  # code to the box and rebuilds. Server-managed config is left untouched:
+  # .env and docker-compose.yml are intentionally NOT overwritten.
   deploy:
     name: Deploy
     runs-on: ubuntu-latest
-    needs: [lint, test]
-    # CD is gated OFF by default so CI stays green without deploy secrets.
-    # To enable: set repo variable DEPLOY_ENABLED=true and configure secrets
-    # SERVER_HOST, SERVER_USER and SSH_PRIVATE_KEY.
-    #
-    # This server runs the app via Docker Compose. CD rsyncs the application
-    # code to the box and rebuilds. Server-managed config is left untouched:
-    # .env and docker-compose.yml are intentionally NOT overwritten.
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
+    needs: [check-deploy]
+    if: needs.check-deploy.outputs.enabled == 'true'
     environment: production
     steps:
       - uses: actions/checkout@v4
