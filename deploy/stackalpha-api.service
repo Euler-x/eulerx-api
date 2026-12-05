@@ -1,0 +1,26 @@
+[Unit]
+Description=StackAlpha API (Gunicorn + Uvicorn)
+After=network.target redis-server.service
+Wants=redis-server.service
+
+[Service]
+User=stackalpha
+Group=stackalpha
+WorkingDirectory=/home/stackalpha/stackalpha-api/backend
+Environment="PATH=/home/stackalpha/stackalpha-api/backend/.venv/bin:/home/stackalpha/.local/bin:/usr/bin"
+ExecStart=/home/stackalpha/stackalpha-api/backend/.venv/bin/gunicorn app.main:app \
+    --workers 4 \
+    --worker-class uvicorn.workers.UvicornWorker \
+    --bind 127.0.0.1:8000 \
+    --timeout 120 \
+    --graceful-timeout 30 \
+    --access-logfile /var/log/stackalpha/access.log \
+    --error-logfile /var/log/stackalpha/error.log \
+    --log-level info
+Restart=always
+RestartSec=5
+StandardOutput=append:/var/log/stackalpha/api.log
+StandardError=append:/var/log/stackalpha/api-error.log
+
+[Install]
+WantedBy=multi-user.target

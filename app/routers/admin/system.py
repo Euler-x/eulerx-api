@@ -70,10 +70,10 @@ class TaskToggleRequest(BaseModel):
 # ---------------------------------------------------------------------------
 
 LOG_PATHS = {
-    "api": "/var/log/eulerx/error.log",
-    "api-access": "/var/log/eulerx/access.log",
-    "worker": "/var/log/eulerx/celery-worker.log",
-    "beat": "/var/log/eulerx/celery-beat.log",
+    "api": "/var/log/stackalpha/error.log",
+    "api-access": "/var/log/stackalpha/access.log",
+    "worker": "/var/log/stackalpha/celery-worker.log",
+    "beat": "/var/log/stackalpha/celery-beat.log",
 }
 
 # Task definitions matching celery_app.py beat_schedule
@@ -268,10 +268,10 @@ async def get_service_logs(
     # Fallback: try journalctl for systemd service
     if not log_lines:
         service_map = {
-            "api": "eulerx-api",
-            "api-access": "eulerx-api",
-            "worker": "eulerx-celery",
-            "beat": "eulerx-beat",
+            "api": "stackalpha-api",
+            "api-access": "stackalpha-api",
+            "worker": "stackalpha-celery",
+            "beat": "stackalpha-beat",
         }
         systemd_name = service_map.get(service, "")
         if systemd_name:
@@ -416,9 +416,9 @@ async def toggle_task(
 async def service_status():
     """Check systemd service status for API, Worker, and Beat."""
     services = {
-        "api": "eulerx-api",
-        "worker": "eulerx-celery",
-        "beat": "eulerx-beat",
+        "api": "stackalpha-api",
+        "worker": "stackalpha-celery",
+        "beat": "stackalpha-beat",
         "redis": "redis-server",
     }
 

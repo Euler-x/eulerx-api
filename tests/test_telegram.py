@@ -16,7 +16,7 @@ async def test_save_telegram_config_valid(client, test_user):
         patch(
             "app.routers.telegram.NotificationService.validate_telegram_bot",
             new_callable=AsyncMock,
-            return_value=(True, "eulerx_bot"),
+            return_value=(True, "stackalpha_bot"),
         ),
         patch(
             "app.routers.telegram.NotificationService.send_telegram",
@@ -36,7 +36,7 @@ async def test_save_telegram_config_valid(client, test_user):
     assert response.status_code == 200
     data = response.json()
     assert data["telegram_configured"] is True
-    assert "@eulerx_bot" in data["message"]
+    assert "@stackalpha_bot" in data["message"]
 
 
 @pytest.mark.asyncio

@@ -57,7 +57,7 @@ router = APIRouter(prefix="/ambassador", tags=["Ambassador"])
 TRAINING_MODULES = [
     {
         "key": "platform_overview",
-        "name": "EulerX Platform Overview",
+        "name": "StackAlpha Platform Overview",
         "rank": AmbassadorRank.ASSOCIATE,
         "duration_min": 15,
     },

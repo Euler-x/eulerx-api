@@ -102,7 +102,7 @@ class CorrelationIDMiddleware(BaseHTTPMiddleware):
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup
-    logger.info("Starting EulerX  Backend...")
+    logger.info("Starting StackAlpha  Backend...")
     # Hard failure: if DB is unreachable the process must not start.
     await check_db_connection()
     logger.info("Database connection verified")
@@ -115,7 +115,7 @@ async def lifespan(app: FastAPI):
     yield
 
     # Shutdown
-    logger.info("Shutting down EulerX  Backend...")
+    logger.info("Shutting down StackAlpha  Backend...")
     await market_data_manager.stop()
     await dispose_engine()
 

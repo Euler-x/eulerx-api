@@ -28,7 +28,7 @@ def setup_admin(app):
     app.add_middleware(
         SessionMiddleware,
         secret_key=settings.jwt_secret_key,
-        session_cookie="eulerx-admin-session",
+        session_cookie="stackalpha-admin-session",
         max_age=8 * 60 * 60,  # 8 hours
         same_site="lax",
         https_only=settings.environment == "production",
@@ -40,7 +40,7 @@ def setup_admin(app):
         app,
         engine,
         authentication_backend=authentication_backend,
-        title="EulerX Admin",
+        title="StackAlpha Admin",
         base_url="/admin",
     )
 

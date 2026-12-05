@@ -1,4 +1,4 @@
-"""Shared test fixtures for EulerX backend E2E tests.
+"""Shared test fixtures for StackAlpha backend E2E tests.
 
 Uses SQLite (aiosqlite) for all database operations.
 All external APIs (Telegram, ZeptoMail, Hyperliquid) are mocked.

@@ -1,1 +1,1 @@
-"""EulerX Celery worker package."""
+"""StackAlpha Celery worker package."""

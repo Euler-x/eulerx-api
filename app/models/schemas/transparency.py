@@ -46,4 +46,4 @@ class WalletInfoResponse(BaseModel):
     wallet_address: Optional[str] = None
     explorer_link: Optional[str] = None
     agent_permissions: Optional[AgentKeyPermissions] = None
-    smart_contract_audit_link: str = "https://docs.eulerx.io/security/audit"
+    smart_contract_audit_link: str = "https://docs.stackalpha.xyz/security/audit"

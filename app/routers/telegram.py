@@ -50,8 +50,8 @@ async def save_telegram_config(
         bot_token=request.bot_token,
         chat_id=request.chat_id,
         text=(
-            "\u2705 <b>EulerX Telegram Connected</b>\n\n"
-            f"Bot <b>@{bot_info}</b> is now linked to your EulerX account.\n"
+            "\u2705 <b>StackAlpha Telegram Connected</b>\n\n"
+            f"Bot <b>@{bot_info}</b> is now linked to your StackAlpha account.\n"
             "You will receive real-time trade and signal notifications here."
         ),
     )
@@ -121,7 +121,7 @@ async def test_telegram(
         bot_token=token,
         chat_id=perms.user.telegram_chat_id,
         text=(
-            "\u2705 <b>EulerX Telegram Test</b>\n\n"
+            "\u2705 <b>StackAlpha Telegram Test</b>\n\n"
             "Your Telegram notifications are working correctly!\n"
             "You will receive real-time alerts for trades, signals, and more."
         ),

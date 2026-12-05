@@ -2,17 +2,17 @@
 set -euo pipefail
 
 # ═══════════════════════════════════════════════════════════
-# EulerX Deploy Script
+# StackAlpha Deploy Script
 # Called by CI/CD after SSH into the server
 # ═══════════════════════════════════════════════════════════
 
-APP_DIR="/home/eulerx/eulerx-api"
+APP_DIR="/home/stackalpha/stackalpha-api"
 BACKEND_DIR="${APP_DIR}/backend"
 DEPLOY_DIR="${APP_DIR}/deploy"
 PYTHON_VERSION="3.11"
 
 echo "═══════════════════════════════════════════"
-echo "  EulerX Deployment"
+echo "  StackAlpha Deployment"
 echo "═══════════════════════════════════════════"
 
 # ── 1. Pull latest code ────────────────────────────────────
@@ -36,26 +36,26 @@ deactivate
 
 # ── 4. Copy service files ──────────────────────────────────
 echo "[4/6] Updating service files..."
-sudo cp "${DEPLOY_DIR}/eulerx-api.service" /etc/systemd/system/
-sudo cp "${DEPLOY_DIR}/eulerx-celery.service" /etc/systemd/system/
-sudo cp "${DEPLOY_DIR}/eulerx-beat.service" /etc/systemd/system/
-sudo cp "${DEPLOY_DIR}/nginx-eulerx.conf" /etc/nginx/sites-available/eulerx
-sudo ln -sf /etc/nginx/sites-available/eulerx /etc/nginx/sites-enabled/
+sudo cp "${DEPLOY_DIR}/stackalpha-api.service" /etc/systemd/system/
+sudo cp "${DEPLOY_DIR}/stackalpha-celery.service" /etc/systemd/system/
+sudo cp "${DEPLOY_DIR}/stackalpha-beat.service" /etc/systemd/system/
+sudo cp "${DEPLOY_DIR}/nginx-stackalpha.conf" /etc/nginx/sites-available/stackalpha
+sudo ln -sf /etc/nginx/sites-available/stackalpha /etc/nginx/sites-enabled/
 sudo rm -f /etc/nginx/sites-enabled/default
 sudo systemctl daemon-reload
 
 # ── 5. Restart services ───────────────────────────────────
 echo "[5/6] Restarting services..."
-sudo systemctl restart eulerx-api
-sudo systemctl restart eulerx-celery
-sudo systemctl restart eulerx-beat
+sudo systemctl restart stackalpha-api
+sudo systemctl restart stackalpha-celery
+sudo systemctl restart stackalpha-beat
 sudo nginx -t && sudo systemctl restart nginx
 
 # ── 6. Verify services are running ─────────────────────────
 echo "[6/6] Verifying services..."
 sleep 3
 
-SERVICES=("eulerx-api" "eulerx-celery" "eulerx-beat" "nginx" "redis-server")
+SERVICES=("stackalpha-api" "stackalpha-celery" "stackalpha-beat" "nginx" "redis-server")
 ALL_OK=true
 
 for svc in "${SERVICES[@]}"; do
@@ -75,8 +75,8 @@ if [ "$ALL_OK" = true ]; then
 else
     echo ""
     echo "WARNING: Some services failed to start. Check logs:"
-    echo "  sudo journalctl -u eulerx-api -n 50"
-    echo "  sudo journalctl -u eulerx-celery -n 50"
-    echo "  sudo journalctl -u eulerx-beat -n 50"
+    echo "  sudo journalctl -u stackalpha-api -n 50"
+    echo "  sudo journalctl -u stackalpha-celery -n 50"
+    echo "  sudo journalctl -u stackalpha-beat -n 50"
     exit 1
 fi

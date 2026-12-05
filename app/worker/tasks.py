@@ -1,4 +1,4 @@
-"""Celery task definitions for the EulerX analysis and execution pipeline.
+"""Celery task definitions for the StackAlpha analysis and execution pipeline.
 
 Three-stage pipeline triggered by Celery Beat every N hours:
   1. fetch_market_data — get top symbols from Hyperliquid

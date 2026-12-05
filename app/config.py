@@ -14,7 +14,7 @@ class Settings(BaseSettings):
     )
 
     # Application
-    app_name: str = "EulerX"
+    app_name: str = "StackAlpha"
     app_version: str = "0.1.0"
     debug: bool = False
     environment: str = Field(
@@ -153,11 +153,11 @@ class Settings(BaseSettings):
         description="ZeptoMail API token (Zoho-enczapikey)",
     )
     zeptomail_from_email: str = Field(
-        default="noreply@eulerx.io",
+        default="noreply@stackalpha.xyz",
         description="Sender email address for transactional emails",
     )
     zeptomail_from_name: str = Field(
-        default="EulerX",
+        default="StackAlpha",
         description="Sender display name for transactional emails",
     )
     email_verification_expiry_minutes: int = Field(
@@ -165,11 +165,11 @@ class Settings(BaseSettings):
         description="How long email verification codes are valid (minutes)",
     )
     frontend_url: str = Field(
-        default="https://eulerx.io",
+        default="https://stackalpha.xyz",
         description="Frontend URL for email links",
     )
     backend_url: str = Field(
-        default="https://api.eulerx.io",
+        default="https://api.stackalpha.xyz",
         description="Backend base URL used for webhook callbacks (e.g. NOWPayments IPN)",
     )
 

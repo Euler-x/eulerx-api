@@ -1,4 +1,4 @@
-"""Celery application configuration for EulerX.
+"""Celery application configuration for StackAlpha.
 
 Provides the Celery app instance with enterprise-grade configuration:
 - Redis broker and result backend
@@ -28,7 +28,7 @@ settings = get_settings()
 
 # ── Celery App ───────────────────────────────────────────────────
 
-celery_app = Celery("eulerx")
+celery_app = Celery("stackalpha")
 
 celery_app.conf.update(
     # Broker & Backend
@@ -164,12 +164,12 @@ def setup_celery_logging(logger, *args, **kwargs):
 
 @worker_ready.connect
 def on_worker_ready(sender, **kwargs):
-    logger.info("EulerX Celery worker ready: %s", sender)
+    logger.info("StackAlpha Celery worker ready: %s", sender)
 
 
 @worker_shutting_down.connect
 def on_worker_shutdown(sig, how, exitcode, **kwargs):
-    logger.info("EulerX Celery worker shutting down: signal=%s, how=%s", sig, how)
+    logger.info("StackAlpha Celery worker shutting down: signal=%s, how=%s", sig, how)
 
 
 @task_prerun.connect

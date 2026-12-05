@@ -2,18 +2,18 @@
 set -euo pipefail
 
 # ═══════════════════════════════════════════════════════════
-# EulerX Server Setup Script
+# StackAlpha Server Setup Script
 # Run this as root on a fresh Ubuntu 22.04/24.04 server
 # ═══════════════════════════════════════════════════════════
 
-DEPLOY_USER="eulerx"
+DEPLOY_USER="stackalpha"
 DEPLOY_PASS='QazWsx.!@#.123'
-APP_DIR="/home/${DEPLOY_USER}/eulerx-api"
-REPO_URL="https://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@github.com/Euler-x/eulerx-api.git"
+APP_DIR="/home/${DEPLOY_USER}/stackalpha-api"
+REPO_URL="https://<GITHUB_TOKEN>@github.com/Euler-x/eulerx-api.git"
 PYTHON_VERSION="3.11"
 
 echo "═══════════════════════════════════════════"
-echo "  EulerX Server Setup"
+echo "  StackAlpha Server Setup"
 echo "═══════════════════════════════════════════"
 
 # ── 1. System Update ──────────────────────────────────────
@@ -41,7 +41,7 @@ echo "[3/9] Setting up SSH key for CI/CD..."
 DEPLOY_SSH_DIR="/home/${DEPLOY_USER}/.ssh"
 mkdir -p "${DEPLOY_SSH_DIR}"
 cat > "${DEPLOY_SSH_DIR}/authorized_keys" << 'PUBKEY'
-ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOf1PTWA5EwSawqYKwYjjVYodhCVGq4yLrFbfCB0NUSl eulerx-deploy
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOf1PTWA5EwSawqYKwYjjVYodhCVGq4yLrFbfCB0NUSl stackalpha-deploy
 PUBKEY
 chmod 700 "${DEPLOY_SSH_DIR}"
 chmod 600 "${DEPLOY_SSH_DIR}/authorized_keys"
@@ -118,8 +118,8 @@ su - "${DEPLOY_USER}" -c "
 "
 
 # ── Create app directories ───────────────────────────────
-mkdir -p /var/log/eulerx
-chown -R "${DEPLOY_USER}:${DEPLOY_USER}" /var/log/eulerx
+mkdir -p /var/log/stackalpha
+chown -R "${DEPLOY_USER}:${DEPLOY_USER}" /var/log/stackalpha
 
 echo ""
 echo "═══════════════════════════════════════════"
@@ -129,10 +129,10 @@ echo ""
 echo "Next steps:"
 echo "  1. Copy .env to ${APP_DIR}/backend/.env"
 echo "  2. Run: sudo cp ${APP_DIR}/deploy/*.service /etc/systemd/system/"
-echo "  3. Run: sudo cp ${APP_DIR}/deploy/nginx-eulerx.conf /etc/nginx/sites-available/eulerx"
-echo "  4. Run: sudo ln -sf /etc/nginx/sites-available/eulerx /etc/nginx/sites-enabled/"
+echo "  3. Run: sudo cp ${APP_DIR}/deploy/nginx-stackalpha.conf /etc/nginx/sites-available/stackalpha"
+echo "  4. Run: sudo ln -sf /etc/nginx/sites-available/stackalpha /etc/nginx/sites-enabled/"
 echo "  5. Run: sudo rm -f /etc/nginx/sites-enabled/default"
 echo "  6. Run: sudo systemctl daemon-reload"
-echo "  7. Run: sudo systemctl enable --now eulerx-api eulerx-celery eulerx-beat"
+echo "  7. Run: sudo systemctl enable --now stackalpha-api stackalpha-celery stackalpha-beat"
 echo "  8. Run: sudo systemctl restart nginx"
 echo ""

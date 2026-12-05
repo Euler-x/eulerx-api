@@ -1,4 +1,4 @@
-"""Telegram message templates for EulerX notifications.
+"""Telegram message templates for StackAlpha notifications.
 
 Each function returns a formatted string using Telegram HTML parse mode.
 """
@@ -119,7 +119,7 @@ def subscription_expiring(plan_name: str, days_remaining: int, expires_at: str) 
 
 def welcome() -> str:
     return (
-        "\U0001f389 <b>Welcome to EulerX Network!</b>\n\n"
+        "\U0001f389 <b>Welcome to StackAlpha Network!</b>\n\n"
         "Your Telegram notifications are now active.\n"
         "You'll receive real-time updates on trades, signals, and more."
     )
@@ -159,7 +159,7 @@ def referral_signup_email(referred_email: str) -> str:
 def login_alert(login_time: str, ip_address: str | None = None) -> str:
     text = (
         f"\U0001f510 <b>New Login Detected</b>\n\n"
-        f"A new login to your EulerX account was detected.\n"
+        f"A new login to your StackAlpha account was detected.\n"
         f"<b>Time:</b> {login_time}"
     )
     if ip_address:

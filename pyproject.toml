@@ -1,7 +1,7 @@
 [project]
-name = "eulerx-backend"
+name = "stackalpha-backend"
 version = "0.1.0"
-description = "EulerX Network - AI-driven automated trading infrastructure"
+description = "StackAlpha Network - AI-driven automated trading infrastructure"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [

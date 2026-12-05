@@ -1,4 +1,4 @@
-"""Unified permission system for EulerX API.
+"""Unified permission system for StackAlpha API.
 
 Every route handler receives a single ``UserPermissions`` object that bundles
 the authenticated user, their active subscription, and all derived boolean

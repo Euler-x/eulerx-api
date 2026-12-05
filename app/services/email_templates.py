@@ -1,4 +1,4 @@
-"""Styled HTML email templates for EulerX transactional notifications.
+"""Styled HTML email templates for StackAlpha transactional notifications.
 
 Templates are loaded from the `templates/` directory and rendered with
 Python's str.format(). Each template function returns (subject, html_body).
@@ -6,7 +6,7 @@ Python's str.format(). Each template function returns (subject, html_body).
 All templates share a common base layout:
 - Dark background (#0D0D0D)
 - Card body (#1A1A1A)
-- Neon green accent (#39FF14)
+- Neon purple accent (#BC13FE)
 - Responsive, inline-styled for email client compatibility
 """
 
@@ -41,7 +41,7 @@ def _render(title: str, body_content: str) -> str:
 
 _REPLY_SECTION = """\
 <hr style="border:none;border-top:1px solid #2A2A2A;margin:24px 0;">
-<h3 style="margin:0 0 12px;font-size:16px;color:#39FF14;">Admin Reply</h3>
+<h3 style="margin:0 0 12px;font-size:16px;color:#BC13FE;">Admin Reply</h3>
 <div style="background-color:#0D0D0D;border-radius:8px;padding:16px 20px;margin:0 0 20px;">
   <p style="margin:0;font-size:14px;color:#CCCCCC;line-height:1.6;white-space:pre-wrap;">{admin_reply}</p>
 </div>"""
@@ -52,7 +52,7 @@ _REPLY_SECTION = """\
 
 def email_verification(code: str) -> tuple[str, str]:
     """Email verification with 6-digit code."""
-    subject = "Verify your EulerX email"
+    subject = "Verify your StackAlpha email"
     body = _load("email_verification").format(
         code=code,
         expiry_minutes=settings.email_verification_expiry_minutes,
@@ -62,7 +62,7 @@ def email_verification(code: str) -> tuple[str, str]:
 
 def welcome() -> tuple[str, str]:
     """Welcome email after successful verification."""
-    subject = "Welcome to EulerX Network"
+    subject = "Welcome to StackAlpha Network"
     body = _load("welcome").format(frontend_url=settings.frontend_url)
     return subject, _render(subject, body)
 
@@ -108,7 +108,7 @@ def trade_executed(
     exchange: str = "hyperliquid",
 ) -> tuple[str, str]:
     """Trade executed notification."""
-    color = "#39FF14" if direction.upper() == "BUY" else "#FF4444"
+    color = "#BC13FE" if direction.upper() == "BUY" else "#FF4444"
     ex_label = "Bybit" if exchange == "bybit" else "HL"
     subject = f"[{ex_label}] Trade Executed — {direction.upper()} {symbol}"
     body = _load("trade_executed").format(
@@ -206,7 +206,7 @@ def take_profit_hit(
         entry_price=entry_price,
         exit_price=exit_price,
         pnl=pnl,
-        pnl_color="#39FF14",
+        pnl_color="#BC13FE",
         strategy_name=strategy_name,
         frontend_url=settings.frontend_url,
     )

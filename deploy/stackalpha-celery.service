@@ -1,0 +1,23 @@
+[Unit]
+Description=StackAlpha Celery Worker
+After=network.target redis-server.service
+Wants=redis-server.service
+
+[Service]
+User=stackalpha
+Group=stackalpha
+WorkingDirectory=/home/stackalpha/stackalpha-api/backend
+Environment="PATH=/home/stackalpha/stackalpha-api/backend/.venv/bin:/home/stackalpha/.local/bin:/usr/bin"
+ExecStart=/home/stackalpha/stackalpha-api/backend/.venv/bin/celery -A app.worker.celery_app:celery_app worker \
+    --loglevel=info \
+    --concurrency=4 \
+    --queues=analysis,signals,execution,maintenance,notifications \
+    --max-tasks-per-child=50 \
+    --logfile=/var/log/stackalpha/celery-worker.log
+Restart=always
+RestartSec=10
+StandardOutput=append:/var/log/stackalpha/celery-worker.log
+StandardError=append:/var/log/stackalpha/celery-worker-error.log
+
+[Install]
+WantedBy=multi-user.target

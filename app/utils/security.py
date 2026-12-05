@@ -155,4 +155,4 @@ def verify_wallet_signature(wallet_address: str, message: str, signature: str) -
 
 def generate_sign_message(wallet_address: str) -> str:
     timestamp = int(datetime.now(timezone.utc).timestamp())
-    return f"Sign this message to authenticate with EulerX Network.\nWallet: {wallet_address}\nTimestamp: {timestamp}"
+    return f"Sign this message to authenticate with StackAlpha Network.\nWallet: {wallet_address}\nTimestamp: {timestamp}"

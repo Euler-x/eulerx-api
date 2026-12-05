@@ -80,7 +80,7 @@ LEVEL_RATES: dict[int, float] = {
     10: 2.0,
 }
 
-SUBSCRIPTION_PRICE = 100.0  # EulerX ATE monthly price
+SUBSCRIPTION_PRICE = 100.0  # StackAlpha ATE monthly price
 
 # ── Max depth each rank can earn on ──────────────────────────────────────────
 

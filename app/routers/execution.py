@@ -134,7 +134,7 @@ async def close_execution(
 
     Handles two scenarios:
     1. Position is still open on the exchange → places a market close order then syncs.
-    2. Position was already closed on the exchange but EulerX still shows it as open
+    2. Position was already closed on the exchange but StackAlpha still shows it as open
        (e.g. user closed it on the exchange UI) → reconciles exit data and marks closed.
 
     Uses ExecutionSyncService for consistent close data recording including

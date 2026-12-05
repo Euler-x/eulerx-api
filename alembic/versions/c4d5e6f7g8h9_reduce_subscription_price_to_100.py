@@ -1,4 +1,4 @@
-"""Reduce EulerX subscription price to $100
+"""Reduce StackAlpha subscription price to $100
 
 Revision ID: c4d5e6f7g8h9
 Revises: 2d303c8cd0b5

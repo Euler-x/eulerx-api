@@ -1,4 +1,4 @@
-name: EulerX Backend CI/CD
+name: StackAlpha Backend CI/CD
 
 on:
   push:

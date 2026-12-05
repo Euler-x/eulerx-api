@@ -109,7 +109,7 @@ async def subscribe_to_plan(
         price_amount=float(plan.price_usd),
         pay_currency=request.pay_currency,
         order_id=str(perms.id),
-        order_description=f"EulerX {plan.name} - {plan.billing_cycle.value}",
+        order_description=f"StackAlpha {plan.name} - {plan.billing_cycle.value}",
     )
 
     invoice_id = str(invoice.get("id", "")) if invoice else None
