@@ -57,7 +57,7 @@ class User(Base, TimestampMixin):
         Boolean, default=False, server_default="false"
     )
     email_verification_code: Mapped[Optional[str]] = mapped_column(
-        String(6), nullable=True
+        String(64), nullable=True
     )
     email_verification_expires_at: Mapped[Optional[datetime]] = mapped_column(
         DateTime(timezone=True), nullable=True
