@@ -167,6 +167,9 @@ jobs:
             "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}" '
             set -e
             cd /home/ubuntu/eulerx-api
+            echo "==> Reclaiming space (dangling images + old build cache)..."
+            sudo docker image prune -f || true
+            sudo docker builder prune -f --keep-storage=3GB || true
             echo "==> Building images..."
             sudo docker compose build
             echo "==> Running migrations..."
