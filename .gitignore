@@ -14,8 +14,7 @@ wheels/
 .env.local
 .env.production
 
-
-
+eulerx.pem
 # IDE
 .idea/
 .vscode/

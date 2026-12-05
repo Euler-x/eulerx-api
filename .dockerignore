@@ -1,0 +1,25 @@
+# Version control & CI
+.git
+.github
+.gitignore
+
+# Python caches / virtualenvs
+.venv
+__pycache__/
+*.py[cod]
+.pytest_cache
+.ruff_cache
+.coverage
+htmlcov
+
+# Secrets & local env — never bake into the image
+.env
+.env.*
+*.pem
+
+# Infra / dev files not needed at runtime
+docker-compose.yml
+Makefile
+tests
+deploy
+*.md

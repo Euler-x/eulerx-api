@@ -107,42 +107,54 @@ jobs:
     name: Deploy
     runs-on: ubuntu-latest
     needs: [lint, test]
-    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    # CD is gated OFF by default so CI stays green without deploy secrets.
+    # To enable: set repo variable DEPLOY_ENABLED=true and configure secrets
+    # SERVER_HOST, SERVER_USER and SSH_PRIVATE_KEY.
+    #
+    # This server runs the app via Docker Compose. CD rsyncs the application
+    # code to the box and rebuilds. Server-managed config is left untouched:
+    # .env and docker-compose.yml are intentionally NOT overwritten.
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push' && vars.DEPLOY_ENABLED == 'true'
     environment: production
     steps:
-      - name: Deploy to server via SSH
-        uses: appleboy/ssh-action@v1
-        with:
-          host: ${{ secrets.SERVER_HOST }}
-          username: ${{ secrets.SERVER_USER }}
-          key: ${{ secrets.SSH_PRIVATE_KEY }}
-          script: |
+      - uses: actions/checkout@v4
+
+      - name: Configure SSH
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -H "${{ secrets.SERVER_HOST }}" >> ~/.ssh/known_hosts 2>/dev/null || true
+
+      - name: Sync application code to server
+        run: |
+          rsync -az --delete \
+            --exclude='.git' --exclude='.github' \
+            --exclude='.env' --exclude='.env.*' --exclude='.env.bak*' \
+            --exclude='docker-compose.yml' \
+            --exclude='.venv' --exclude='__pycache__' --exclude='*.pem' \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no" \
+            ./ "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}:/home/ubuntu/eulerx-api/"
+
+      - name: Build, migrate and restart
+        run: |
+          ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=no \
+            "${{ secrets.SERVER_USER }}@${{ secrets.SERVER_HOST }}" '
             set -e
-            export PATH="$HOME/.local/bin:$PATH"
-            APP_DIR="/home/eulerx/eulerx-api"
-            cd "$APP_DIR"
-
-            echo "==> Pulling latest code..."
-            git fetch origin main
-            git reset --hard origin/main
-
-            echo "==> Installing dependencies..."
-            uv sync --no-dev
-
+            cd /home/ubuntu/eulerx-api
+            echo "==> Building images..."
+            sudo docker compose build
             echo "==> Running migrations..."
-            uv run alembic upgrade head
-
+            sudo docker compose run --rm api alembic upgrade head
             echo "==> Restarting services..."
-            sudo systemctl restart eulerx-api
-            sudo systemctl restart eulerx-celery
-            sudo systemctl restart eulerx-beat
-
-            echo "==> Verifying health..."
-            sleep 5
+            sudo docker compose up -d
+            echo "==> Health check..."
+            sleep 6
             STATUS=$(curl -s -o /dev/null -w "%{http_code}" http://127.0.0.1:8000/health)
             if [ "$STATUS" != "200" ]; then
               echo "Health check failed (HTTP $STATUS)"
-              sudo journalctl -u eulerx-api --no-pager -n 30
+              sudo docker compose logs --no-color --tail=40 api
               exit 1
             fi
             echo "==> Deploy complete (health: HTTP $STATUS)"
+            '
